@@ -12,7 +12,8 @@ from app.models import Client, FollowUp, Proposal
 mcp = FastMCP(
     "ClientFlow MCP Server",
     host="0.0.0.0",
-    port=int(os.getenv("PORT", 8001))
+    port=int(os.getenv("PORT", 8001)),
+    stateless_http=True
 )
 
 
