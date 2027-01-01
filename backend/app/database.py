@@ -1,4 +1,3 @@
-
 import os
 from pathlib import Path
 
@@ -6,25 +5,24 @@ from dotenv import load_dotenv
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# Resolve the backend directory independently of the process working directory
+# Resolve backend directory
 BASE_DIR = Path(__file__).resolve().parent.parent
 ENV_FILE = BASE_DIR / ".env"
 
-if not ENV_FILE.exists():
-    raise FileNotFoundError(
-        f".env file not found at: {ENV_FILE}"
-    )
-
-# Load the exact backend .env file
-load_dotenv(dotenv_path=ENV_FILE, override=True)
+# Load .env locally if available.
+# On Render, environment variables are provided by the platform.
+if ENV_FILE.exists():
+    load_dotenv(dotenv_path=ENV_FILE, override=False)
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
 if not DATABASE_URL:
     raise ValueError(
-        f"DATABASE_URL is missing from {ENV_FILE}"
+        "DATABASE_URL environment variable is missing. "
+        "Configure it in your deployment environment."
     )
 
+# PostgreSQL connection configuration
 engine = create_engine(
     DATABASE_URL,
     echo=False,
