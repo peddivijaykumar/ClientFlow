@@ -1,4 +1,4 @@
-
+import os
 from datetime import datetime
 from decimal import Decimal
 
@@ -11,8 +11,8 @@ from app.models import Client, FollowUp, Proposal
 
 mcp = FastMCP(
     "ClientFlow MCP Server",
-    host="127.0.0.1",
-    port=8001
+    host="0.0.0.0",
+    port=int(os.getenv("PORT", 8001))
 )
 
 
@@ -364,4 +364,4 @@ def update_proposal_status(
 # ==========================================
 
 if __name__ == "__main__":
-    mcp.run(transport="stdio")
+    mcp.run(transport="streamable-http")
