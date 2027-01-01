@@ -19,7 +19,8 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://client-flow-aige.vercel.app"
+        "https://client-flow-aige.vercel.app",
+        "https://client-flow-i0pmaqwho-peddivijaykumar0517-5142s-projects.vercel.app"
     ],
     allow_origin_regex=r"https://client-flow-[a-z0-9-]+-peddivijaykumar0517-5142s-projects\.vercel\.app",
     allow_credentials=True,
