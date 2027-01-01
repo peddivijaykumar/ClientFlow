@@ -14,13 +14,18 @@ app = FastAPI(
     description="Client Relationship and Sales Management Platform",
     version="1.0.0"
 )
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://client-flow-aige.vercel.app/"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://client-flow-aige.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 app.include_router(clients_router)
 app.include_router(followups_router)
 app.include_router(proposals_router)
